@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f2e8d9;
+    --cream-2:#faf5ea;
+    --brown:#33241a;
+    --brown-soft:#7a5c42;
+    --tan:#d8c6a8;
+    --rust:#b5652a;
+    --line:#e2d2b3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Poppins', sans-serif;
+    background:var(--cream);
+    color:var(--brown);
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+  }
+  .hidden{display:none !important;}
+  img{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  .serif{font-family:'Bitter', serif;}
+
+  /* ============ HEADER / LOGO ============ */
+  .header{
+    text-align:center;
+    padding:44px 20px 28px;
+  }
+  .cup-icon{ margin:0 auto 10px; width:46px; height:46px; }
+  .brand-name{
+    font-size:34px; font-weight:800; letter-spacing:2px;
+    color:var(--brown);
+  }
+  .brand-rule{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-top:8px;
+  }
+  .brand-rule span{ font-size:12px; letter-spacing:3px; color:var(--brown-soft); text-transform:uppercase; }
+  .brand-rule i{ width:22px; height:1px; background:var(--tan); display:inline-block; }
+
+  /* ============ CATEGORY BUTTONS ============ */
+  .menu-buttons{
+    display:flex; flex-direction:column; gap:14px;
+    padding:8px 24px 10px;
+  }
+  .menu-btn{
+    background:var(--cream-2);
+    border:1.5px solid var(--brown);
+    border-radius:14px;
+    padding:18px 20px;
+    font-family:'Bitter', serif;
+    font-weight:700; font-size:16px; letter-spacing:1px;
+    color:var(--brown);
+    text-align:center;
+    text-transform:uppercase;
+  }
+  .menu-btn:active{ background:var(--brown); color:var(--cream-2); }
+
+  /* ============ FIND US (location) ============ */
+  .section-gap{ height:34px; }
+  .find-us{
+    background:var(--cream-2);
+    margin:0 20px;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .find-us-text{ padding:26px 24px 18px; }
+  .find-us-title{ font-size:30px; font-weight:800; }
+  .find-us-line{ font-size:14px; color:var(--brown-soft); margin-top:10px; line-height:1.6; }
+
+  .map-card{
+    position:relative;
+    height:170px;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 22px, rgba(59,42,28,0.08) 23px),
+      repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(59,42,28,0.08) 23px),
+      #e7dcc4;
+    display:block;
+  }
+  .map-pin{
+    position:absolute; left:50%; top:48%; transform:translate(-50%,-60%);
+  }
+  .map-pin svg{ width:34px; height:34px; }
+  .open-maps-pill{
+    position:absolute; left:14px; bottom:14px;
+    background:var(--cream-2);
+    border:1px solid var(--brown);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:12px; font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ============ TABLE RESERVATION — distinct style ============ */
+  .reserve-card{
+    margin:20px 20px 0;
+    border:1.5px dashed var(--brown-soft);
+    border-radius:18px;
+    padding:24px 22px;
+    text-align:center;
+  }
+  .reserve-icon{
+    width:44px; height:44px; margin:0 auto 12px;
+    border:1.5px solid var(--brown);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .reserve-icon svg{ width:20px; height:20px; }
+  .reserve-title{ font-size:20px; font-weight:700; }
+  .reserve-sub{ font-size:13px; color:var(--brown-soft); margin-top:6px; line-height:1.6; }
+  .reserve-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:16px;
+    background:var(--rust);
+    color:var(--cream-2);
+    padding:12px 26px;
+    border-radius:999px;
+    font-size:14px; font-weight:600;
+  }
+
+  /* ============ FOLLOW US ============ */
+  .follow-title{
+    text-align:center;
+    font-size:38px; font-weight:800;
+    margin:40px 0 22px;
+  }
+  .social-chips{
+    display:flex; flex-direction:column; gap:10px;
+    padding:0 24px 50px;
+  }
+  .social-chip{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 18px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--cream-2);
+  }
+  .social-chip .chip-icon{
+    width:30px; height:30px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-chip .chip-icon svg{ width:18px; height:18px; }
+  .social-chip .chip-text{ flex:1; }
+  .social-chip .chip-label{ font-size:11px; color:var(--brown-soft); text-transform:uppercase; letter-spacing:1px; }
+  .social-chip .chip-handle{ font-size:14px; font-weight:600; margin-top:1px; }
+  .social-chip .chip-arrow{ color:var(--brown-soft); font-size:15px; }
+
+  /* ============ CATEGORY MENU OVERLAY ============ */
+  .menu-overlay{
+    position:fixed; inset:0; z-index:60;
+    background:var(--cream);
+    max-width:480px; margin:0 auto;
+    overflow-y:auto;
+  }
+  .menu-overlay-top{
+    display:flex; align-items:center; gap:12px;
+    padding:20px 20px 14px;
+    position:sticky; top:0; background:var(--cream);
+    border-bottom:1px solid var(--line);
+    z-index:2;
+  }
+  .menu-back{
+    width:38px; height:38px; border-radius:50%;
+    border:1.5px solid var(--brown);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px;
+  }
+  .menu-overlay-title{ font-size:22px; font-weight:800; }
+  .menu-photo{ width:100%; display:block; margin-top:14px; }
+
+
+
+
+#splashScreen{
+  position:fixed; inset:0; z-index:999;
+  background:var(--brown);
+  display:flex; align-items:center; justify-content:center;
+  max-width:480px; margin:0 auto;
+  overflow:hidden;
+  animation:splashOut 0.7s ease forwards; animation-delay:2.4s;
+}
+.bean-field{ position:absolute; inset:0; }
+.bean{
+  position:absolute; top:-40px;
+  width:14px; height:20px;
+  background:#3b2a1c;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity:0;
+  animation:beanFall 2s ease-in forwards;
+}
+.bean::after{
+  content:""; position:absolute; top:2px; left:6px;
+  width:2px; height:16px; background:#6f4e37; border-radius:2px;
+}
+.b1{ left:12%; animation-delay:0.1s; }
+.b2{ left:28%; animation-delay:0.4s; }
+.b3{ left:48%; animation-delay:0.05s; }
+.b4{ left:64%; animation-delay:0.5s; }
+.b5{ left:80%; animation-delay:0.25s; }
+.b6{ left:92%; animation-delay:0.65s; }
+@keyframes beanFall{
+  0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+  15%{ opacity:1; }
+  100%{ transform:translateY(520px) rotate(340deg); opacity:0.9; }
+}
+.splash-logo{
+  position:relative; z-index:2;
+  text-align:center;
+  opacity:0;
+  animation:logoReveal 0.8s ease forwards 1.1s;
+}
+.splash-name{
+  font-size:32px; font-weight:800; letter-spacing:3px;
+  color:var(--cream); margin-top:8px;
+}
+@keyframes logoReveal{
+  0%{ opacity:0; transform:scale(0.85); }
+  100%{ opacity:1; transform:scale(1); }
+}
+@keyframes splashOut{
+  to{ opacity:0; visibility:hidden; pointer-events:none; }
+}
+
+.site-footer{
+  text-align:center;
+  font-size:12px;
+  color:var(--brown-soft);
+  padding:6px 0 34px;
+  letter-spacing:0.5px;
+}
+.site-footer span{
+  font-weight:600;
+  color:var(--brown);
+}
+
+
+</style>
+</head>
+<body>
+
+
+
+
+<div id="splashScreen">
+  <div class="bean-field">
+    <span class="bean b1"></span>
+    <span class="bean b2"></span>
+    <span class="bean b3"></span>
+    <span class="bean b4"></span>
+    <span class="bean b5"></span>
+    <span class="bean b6"></span>
+  </div>
+  <div class="splash-logo">
+    <svg viewBox="0 0 48 48" fill="none" width="46" height="46">
+      <path d="M10 18h22v13a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9V18z" stroke="#f2e8d9" stroke-width="2"/>
+      <path d="M32 21h3a5 5 0 0 1 0 10h-3" stroke="#f2e8d9" stroke-width="2"/>
+    </svg>
+    <div class="splash-name serif">MIX</div>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     الصفحة الرئيسية
+========================================================= -->
+<div id="homePage">
+
+  <div class="header">
+    <svg class="cup-icon" viewBox="0 0 48 48" fill="none">
+      <path d="M10 18h22v13a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9V18z" stroke="#33241a" stroke-width="2"/>
+      <path d="M32 21h3a5 5 0 0 1 0 10h-3" stroke="#33241a" stroke-width="2"/>
+      <path d="M15 12c0-2 2-2 2-4M21 12c0-2 2-2 2-4M27 12c0-2 2-2 2-4" stroke="#33241a" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="brand-name serif">MIX</div>
+    <div class="brand-rule">
+      <i></i><span>Coffee shop</span><i></i>
+    </div>
+  </div>
+
+  <div class="menu-buttons">
+    <button class="menu-btn serif" onclick="openMenu('hot')">Hot drinks</button>
+    <button class="menu-btn serif" onclick="openMenu('cold')">Cold drinks</button>
+    <button class="menu-btn serif" onclick="openMenu('desert')">desert</button>
+  </div>
+
+  <div class="section-gap"></div>
+
+  <!-- ============ Find Us ============ -->
+  <div class="find-us">
+    <div class="find-us-text">
+      <div class="find-us-title serif">Find us</div>
+      <!-- ⭐ 1) عنوان الكافيه ⭐ -->
+      <div class="find-us-line"> Mirghani Street, Dokki, Giza</div>
+      <!-- ⭐ 2) وصف بسيط لمكان الكافيه (اختياري) ⭐ -->
+      <div class="find-us-line"> Right next to the metro station</div>
+    </div>
+    <!-- ⭐ 3) لينك جوجل ماب — الكارت كله بيفتح اللينك ده لما تدوسي عليه ⭐ -->
+    <a class="map-card" href="https://maps.apple.com/?ll=30.501406,31.341453&q=Engy%20Mos%E2%80%99s%20Location&t=m" target="_blank">
+      <div class="map-pin">
+        <svg viewBox="0 0 34 34" fill="none">
+          <path d="M17 4c-6 0-10 4.5-10 10 0 7.5 10 16 10 16s10-8.5 10-16c0-5.5-4-10-10-10z" fill="#b5652a"/>
+          <circle cx="17" cy="14" r="4" fill="#faf5ea"/>
+        </svg>
+      </div>
+      <div class="open-maps-pill">Open in maps ↗</div>
+    </a>
+  </div>
+
+  <!-- ============ Table reservation (distinct style) ============ -->
+  <div class="reserve-card">
+    <div class="reserve-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#33241a" stroke-width="1.6">
+        <rect x="3" y="10" width="18" height="3" rx="1"/>
+        <path d="M5 13v6M19 13v6"/>
+      </svg>
+    </div>
+    <div class="reserve-title serif">Reserve a table</div>
+    <div class="reserve-sub">Save your spot in advance —<br>we'll get it ready for you.</div>
+    <!-- ⭐ 4) رقم الواتساب لحجز طاولة (كود الدولة من غير + أو صفر) ⭐ -->
+    <a class="reserve-btn" href="https://wa.me/201129172872?text=I%20would%20like%20to%20reserve%20a%20table" target="_blank">
+      Book on WhatsApp →
+    </a>
+  </div>
+
+  <!-- ============ Follow us ============ -->
+  <div class="follow-title serif">Follow us!</div>
+
+  <!-- ⭐ 5) روابط السوشيال ميديا — غيّري href و الهاندل لكل واحدة، امسحي أي شريحة مش هتستخدميها ⭐ -->
+  <div class="social-chips">
+    <a class="social-chip" href="https://www.instagram.com/webgy_?igsh=ZHFqcWhmeWtzOWMy&utm_source=qr" target="_blank">
+      <span class="chip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#33241a" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </span>
+      <span class="chip-text">
+        <div class="chip-label">Instagram</div>
+        <div class="chip-handle"> @mix_coffehouse</div>
+      </span>
+      <span class="chip-arrow">→</span>
+    </a>
+    <a class="social-chip" href="https://www.facebook.com/share/1Jh356nfjM/?mibextid=wwXIfr" target="_blank">
+      <span class="chip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#33241a" stroke-width="1.7"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+      </span>
+      <span class="chip-text">
+        <div class="chip-label">Facebook</div>
+        <div class="chip-handle">mix</div>
+      </span>
+      <span class="chip-arrow">→</span>
+    </a>
+    <a class="social-chip" href="https://www.tiktok.com/@webgy_?_r=1&_t=ZS-97Hf3dqQz5D" target="_blank">
+      <span class="chip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#33241a" stroke-width="1.7"><path d="M14 3c.4 2 1.9 3.6 4 3.9v2.6c-1.5 0-3-.5-4-1.3v6.3a5 5 0 1 1-4.3-5v2.7a2.3 2.3 0 1 0 1.9 2.3V3z"/></svg>
+      </span>
+      <span class="chip-text">
+        <div class="chip-label">TikTok</div>
+        <div class="chip-handle">mix_coffehouse</div>
+      </span>
+      <span class="chip-arrow">→</span>
+    </a>
+    <a class="social-chip" href="https://wa.me/201129172872" target="_blank">
+      <span class="chip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#33241a" stroke-width="1.7"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.6-1.4 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.8.7 1.9.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.7.8c.2.1.4.2.4.4.1.2.1.9-.1 1.5z"/></svg>
+      </span>
+      <span class="chip-text">
+        <div class="chip-label">WhatsApp</div>
+        <div class="chip-handle">01129172872</div>
+      </span>
+      <span class="chip-arrow">→</span>
+    </a>
+  </div>
+
+ <!-- ⭐ اسم صاحبة الموقع/الصفحة في الفوتر — غيّريه لاسمك ⭐ -->
+      <div class="site-footer">powered by <span>@engy_mostaffa    /       @webgy_</span></div>
+
+</div>
+
+<!-- =========================================================
+     فيوور صور المنيو (بيفتح لما تدوسي على أي زرار قسم)
+========================================================= -->
+<div id="menuOverlay" class="menu-overlay hidden">
+  <div class="menu-overlay-top">
+    <button class="menu-back" onclick="closeMenu()">‹</button>
+    <span class="menu-overlay-title serif" id="menuOverlayTitle">Menu</span>
+  </div>
+  <div id="menuOverlayBody">
+
+    <!-- ⭐ 6) صور منيو HOT DRINKS — كرري نفس السطر لكل صورة ⭐ -->
+    <div id="menu-hot" class="menu-group hidden">
+      <img class="menu-photo" src="images/hot_drinks_menu_flat.png">
+    </div>
+
+    <!-- ⭐ 7) صور منيو COLD DRINKS ⭐ -->
+    <div id="menu-cold" class="menu-group hidden">
+      <img class="menu-photo" src="images/cold_drinks_menu_flat.png">
+    </div>
+
+    <!-- ⭐ 8) صور منيو desert ⭐ -->
+    <div id="menu-desert" class="menu-group hidden">
+      <img class="menu-photo" src="images/desserts_menu_flat.png">
+    </div>
+
+  </div>
+</div>
+
+<script>
+const titles = { hot: 'Hot drinks', cold: 'Cold drinks', desert: 'desert' };
+
+function openMenu(key){
+  document.querySelectorAll('.menu-group').forEach(g => g.classList.add('hidden'));
+  document.getElementById('menu-' + key).classList.remove('hidden');
+  document.getElementById('menuOverlayTitle').textContent = titles[key];
+  document.getElementById('menuOverlay').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function closeMenu(){
+  document.getElementById('menuOverlay').classList.add('hidden');
+}
+</script>
+
+</body>
+</html>
